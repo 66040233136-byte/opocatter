@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPO - เครื่องตัดหญ้าไฟฟ้า แข็งแรง ทนทาน ใช้งานง่าย</title>
+  <meta name="description" content="เครื่องตัดหญ้าไฟฟ้า OPO แข็งแรง ทนทาน ใช้งานง่าย ตัดได้เรียบเนียน ไม่มีสะดุด เหมาะสำหรับดูแลสวนและพื้นที่รอบบ้าน">
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement / Promo Bar -->
+  <div class="top-promo-bar">
+    <div class="top-promo-content">
+      <span><i class="fa-solid fa-bolt" style="color: var(--accent);"></i> โปรโมชั่นเปิดตัว OPO 2026: <strong>รับส่วนลดสูงสุด 30%</strong> + จัดส่งฟรีทั่วประเทศ! <a href="javascript:void(0)" onclick="openOrderTrackingModal()" style="color: #fef08a; text-decoration: underline; margin-left: 8px; font-weight: 500;"><i class="fa-solid fa-truck-fast"></i> เช็คพัสดุส่งถึงไหนแล้ว &raquo;</a></span>
+      <span class="promo-timer"><i class="fa-regular fa-clock"></i> ดีลจำกัดเวลา: <strong id="dealTimer">12:45:20</strong></span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="javascript:void(0)" onclick="navigateToPage('home')" class="logo">
+      <span class="logo-badge"><i class="fa-solid fa-bolt"></i> OPO</span>
+      <span class="logo-text">MOWER<span class="logo-dot">.</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0)" onclick="navigateToPage('home')" data-page="home" class="active">หน้าแรก</a></li>
+      <li><a href="javascript:void(0)" onclick="navigateToPage('features')" data-page="features">จุดเด่น</a></li>
+      <li><a href="javascript:void(0)" onclick="navigateToPage('recommended')" data-page="recommended">แนะนำ</a></li>
+      <li><a href="javascript:void(0)" onclick="navigateToPage('flash-deal')" data-page="flash-deal">โปรโมชั่น</a></li>
+      <li><a href="javascript:void(0)" onclick="navigateToPage('quiz')" data-page="quiz">ช่วยเลือกรุ่น</a></li>
+      <li><a href="javascript:void(0)" onclick="navigateToPage('products')" data-page="products">สินค้า</a></li>
+      <li><a href="javascript:void(0)" onclick="navigateToPage('reviews')" data-page="reviews">รีวิว</a></li>
+      <li><a href="javascript:void(0)" onclick="navigateToPage('contact')" data-page="contact">ติดต่อ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-search-wrap">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" class="nav-search-input" placeholder="ค้นหารุ่น หรือ ขนาด..." onkeyup="handleSearch(this.value)">
+      </div>
+      <!-- Tracking Button in Navbar -->
+      <button class="nav-tracking-btn" onclick="openOrderTrackingModal()" title="เช็คสถานะการจัดส่งพัสดุ (ส่งถึงไหนแล้ว)">
+        <i class="fa-solid fa-truck-fast"></i>
+        <span>เช็คสถานะพัสดุ</span>
+      </button>
+      <button class="cart-btn" onclick="openCartModal()" title="ดูตะกร้าสินค้า">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <div id="authButtons">
+        <button class="btn btn-outline" onclick="navigateToPage('auth'); switchAuthPageTab('login');">เข้าสู่ระบบ</button>
+        <button class="btn btn-primary" onclick="navigateToPage('auth'); switchAuthPageTab('register');">สมัครสมาชิก</button>
+      </div>
+      <div id="userProfile" class="user-profile" style="display: none;">
+        <i class="fa-solid fa-user-circle" style="font-size: 1.4rem; color: var(--primary);"></i>
+        <span id="userNameDisplay" style="font-size: 0.9rem; font-weight: 500;"></span>
+        <button class="btn btn-outline order-history-nav-btn" onclick="openOrderHistoryModal()" title="ดูประวัติการสั่งซื้อ">
+          <i class="fa-solid fa-clock-rotate-left"></i> ประวัติสั่งซื้อ
+        </button>
+        <button onclick="logout()" style="background: none; border: none; color: #ef4444; cursor: pointer; margin-left: 4px;" title="ออกจากระบบ">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE 1: หน้าแรก (HOME) ==================== -->
+  <div id="page-home" class="page-view active">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-leaf"></i> นวัตกรรมเครื่องตัดหญ้าไฟฟ้ารุ่นใหม่
+        </div>
+        <h1 class="hero-title">เครื่องตัดหญ้าไฟฟ้า OPO ตอบโจทย์ทุกการดูแลสวน</h1>
+        <p class="hero-slogan">
+          "เครื่องตัดหญ้าไฟฟ้า OPO แข็งแรง ทนทาน ใช้งานง่าย ตัดได้เรียบเนียน ไม่มีสะดุด เหมาะสำหรับดูแลสวนและพื้นที่รอบบ้าน"
+        </p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+          <a href="javascript:void(0)" onclick="navigateToPage('quiz')" class="btn btn-primary" style="padding: 0.9rem 1.8rem; font-size: 1.05rem; background: linear-gradient(135deg, #f59e0b, #d97706); border: none; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> ช่วยเลือกรุ่นที่เหมาะกับคุณ
+          </a>
+          <a href="javascript:void(0)" onclick="navigateToPage('products')" class="btn btn-outline" style="padding: 0.9rem 1.8rem; font-size: 1.05rem;">
+            <i class="fa-solid fa-bag-shopping"></i> เลือกชมสินค้าทั้งหมด
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>100%</h4>
+            <p>พลังงานไฟฟ้าสะอาด</p>
+          </div>
+          <div class="stat-item">
+            <h4>0%</h4>
+            <p>ควันพิษและมลพิษ</p>
+          </div>
+          <div class="stat-item">
+            <h4>2 ปี</h4>
+            <p>รับประกันสินค้าเต็ม</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <img src="images/opo_lawn_mower_1_1788367996528.jpg" alt="เครื่องตัดหญ้าไฟฟ้า OPO" class="hero-image">
+        <div class="hero-floating-card">
+          <div class="hero-floating-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h5 style="margin-bottom: 2px;">มอเตอร์ทรงพลังไร้แปรงถ่าน</h5>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">แข็งแรง ทนทาน ตัดเงียบ ไร้สะดุด</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Shipping Tracker Banner on Home Page -->
+    <div class="home-quick-tracker-section">
+      <div class="home-quick-tracker-card">
+        <div class="home-tracker-content">
+          <div class="home-tracker-icon">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div class="home-tracker-text">
+            <h4>เช็คสถานะพัสดุ OPO (สินค้าส่งถึงไหนแล้ว?) <span class="order-status-badge shipping" style="font-size:0.72rem; padding: 2px 8px;">สด เรียลไทม์</span></h4>
+            <p>ติดตามพัสดุเครื่องตัดหญ้าของคุณแบบสด ทราบตำแหน่งรถขนส่ง และเวลาส่งมอบ</p>
+          </div>
+        </div>
+        <div class="home-tracker-form">
+          <input type="text" id="homeTrackInput" placeholder="กรอกเลขคำสั่งซื้อ เช่น OPO782190..." onkeypress="if(event.key==='Enter') trackFromHome()">
+          <button type="button" class="btn btn-primary" onclick="trackFromHome()" style="background: linear-gradient(135deg, #15803d, #16a34a); border: none; white-space: nowrap; padding: 11px 20px;">
+            <i class="fa-solid fa-location-arrow"></i> ตรวจสอบ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Store Trust Badges Bar -->
+    <section class="store-perks-bar">
+      <div class="perks-container">
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <div>
+            <h4>จัดส่งฟรีทั่วไทย</h4>
+            <p>ส่งด่วน 1-2 วัน มีเก็บเงินปลายทาง</p>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h4>รับประกันศูนย์ 2 ปี</h4>
+            <p>เปลี่ยนเครื่องใหม่ใน 7 วันหากมีปัญหา</p>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <div>
+            <h4>มีอะไหล่แท้ครบวงจร</h4>
+            <p>ศูนย์ซ่อมและบริการหลังการขายมาตรฐาน</p>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon"><i class="fa-solid fa-headset"></i></div>
+          <div>
+            <h4>ผู้เชี่ยวชาญดูแล 24/7</h4>
+            <p>ยินดีให้คำปรึกษาตลอดการใช้งาน</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Showcase & Promotion Section -->
+    <section class="section video-promo-section">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><i class="fa-solid fa-circle-play"></i> Product Showcase Video</span>
+        <h2 class="section-title">สัมผัสพลังการตัดหญ้าที่เหนือระดับกับ OPO Mower</h2>
+        <p style="color: var(--text-muted); max-width: 650px; margin: 10px auto 0; font-size: 0.95rem;">
+          ชมวิดีโอสาธิตการใช้งานจริง เครื่องตัดหญ้าพลังมอเตอร์ไฟฟ้าไร้แปรงถ่าน นวัตกรรมล่าสุด ตัดเรียบ ประหยัดเวลา และเป็นมิตรต่อสิ่งแวดล้อม
+        </p>
+      </div>
+
+      <div class="video-showcase-card">
+        <div class="video-player-container" id="videoContainer" style="position: relative; padding-top: 0; min-height: 460px; display: flex; align-items: center; justify-content: center; background: #080e1a; overflow: hidden; border-radius: 16px;">
+          
+          <!-- Wrapper ของสื่อวิดีโอ (คลิกเพื่อเล่น/หยุดได้) -->
+          <div id="videoDisplayWrapper" onclick="togglePromoVideoPlayback()" style="width: 100%; display: flex; justify-content: center; align-items: center; cursor: pointer; position: relative;" title="คลิกเพื่อเล่น/หยุดวิดีโอ">
+            <!-- สื่อเคลื่อนไหวหลัก (GIF) -->
+            <img 
+              id="opoPromoVideoMedia"
+              src="video/opo_promo_video.gif" 
+              alt="สาธิตและโปรโมทเครื่องตัดหญ้า OPO" 
+              class="video-presenter-media"
+              style="width: 100%; height: auto; max-height: 520px; object-fit: contain; display: block;"
+            >
+            <!-- Canvas สำหรับจับภาพ Freeze Frame ตอนกดหยุด (Pause) -->
+            <canvas 
+              id="opoPromoVideoCanvas" 
+              style="display: none; width: 100%; height: auto; max-height: 520px; object-fit: contain;"
+            ></canvas>
+
+            <!-- Center Big Play Button Overlay (แสดงขึ้นมาเมื่อกดหยุด) -->
+            <div id="videoCenterPlayOverlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(2px); justify-content: center; align-items: center; flex-direction: column; gap: 12px; z-index: 10;">
+              <div style="width: 75px; height: 75px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6); padding-left: 5px;">
+                <i class="fa-solid fa-play"></i>
+              </div>
+              <span style="color: #fff; font-weight: 500; font-size: 0.95rem; text-shadow: 0 2px 8px rgba(0,0,0,0.8);">คลิกเพื่อเล่นวิดีโอต่อ</span>
+            </div>
+          </div>
+
+          <!-- หน้าจอเมื่อผู้ใช้กดปิดวิดีโอ (Video Turned Off Screen) -->
+          <div id="videoOffPlaceholder" style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; color: #94a3b8; width: 100%;">
+            <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 16px; color: #64748b; border: 1px dashed rgba(255,255,255,0.15);">
+              <i class="fa-solid fa-video-slash"></i>
+            </div>
+            <h4 style="color: #f1f5f9; margin-bottom: 6px; font-size: 1.15rem;">หน้าต่างวิดีโอถูกปิดอยู่</h4>
+            <p style="font-size: 0.88rem; max-width: 400px; margin-bottom: 18px;">คุณสามารถกดปุ่ม "เปิดวิดีโอ" ด้านล่างหรือมุมขวาบนเพื่อรับชมการสาธิตเครื่องตัดหญ้า OPO</p>
+            <button class="btn btn-primary" onclick="togglePromoVideoVisibility()" style="padding: 8px 20px; font-size: 0.9rem; background: linear-gradient(135deg, #10b981, #059669); border: none;">
+              <i class="fa-solid fa-video"></i> เปิดรับชมวิดีโอตอนนี้
+            </button>
+          </div>
+
+          <!-- Video Controls Toolbar (มุมขวาบน) -->
+          <div class="video-control-toolbar" style="position: absolute; top: 16px; right: 16px; z-index: 20; display: flex; gap: 8px;">
+            <button id="toggleVideoPlayBtn" class="btn" onclick="togglePromoVideoPlayback()" title="เล่น/หยุดวิดีโอ" style="background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); transition: all 0.2s ease;">
+              <i id="toggleVideoPlayIcon" class="fa-solid fa-pause" style="color: #10b981;"></i>
+              <span id="toggleVideoPlayText">หยุดชั่วคราว</span>
+            </button>
+            <button class="btn" onclick="togglePromoVideoVisibility()" title="เปิด/ปิดหน้าต่างวิดีโอ" style="background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s ease;">
+              <i id="toggleVideoEyeIcon" class="fa-solid fa-video-slash"></i>
+              <span id="toggleVideoEyeText">ปิดวิดีโอ</span>
+            </button>
+          </div>
+
+          <!-- Video Status Tag (มุมซ้ายบน) -->
+          <div style="position: absolute; top: 16px; left: 16px; z-index: 15;">
+            <span class="video-badge" style="background: rgba(16, 185, 129, 0.9); color: #fff; padding: 6px 14px; border-radius: 30px; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);">
+              <i class="fa-solid fa-circle-play"></i> OPO Showcase 4K
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Video Description Bar (ย้ายมาไว้ข้างใต้วิดีโอ ชัดเจน ไม่บังภาพ) -->
+        <div style="background: #0f172a; padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 style="color: #fff; font-size: 1.1rem; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-film" style="color: var(--primary);"></i> สาธิตการทำงานจริงของเครื่องตัดหญ้า OPO
+            </h3>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin: 0;">
+              <i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> มอเตอร์ไร้แปรงถ่าน 3,200 RPM | ตัดหญ้าหนาและวัชพืชเรียบกริบในรอบเดียว
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-primary" onclick="navigateToPage('products')" style="padding: 6px 14px; font-size: 0.85rem;">
+              <i class="fa-solid fa-bag-shopping"></i> ดูสินค้าทั้งหมด
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Feature Highlights Bar -->
+        <div class="video-features-row">
+          <div class="video-feat-item">
+            <div class="video-feat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <div>
+              <strong>พลังตัดแรง 3,200 RPM</strong>
+              <p>ตัดหญ้าหนาและวัชพืชได้อย่างราบรื่น</p>
+            </div>
+          </div>
+          <div class="video-feat-item">
+            <div class="video-feat-icon"><i class="fa-solid fa-battery-three-quarters"></i></div>
+            <div>
+              <strong>แบตเตอรี่อึด 60-90 นาที</strong>
+              <p>ระบบ Quick Charge ชาร์จเต็มเร็ว</p>
+            </div>
+          </div>
+          <div class="video-feat-item">
+            <div class="video-feat-icon"><i class="fa-solid fa-volume-xmark"></i></div>
+            <div>
+              <strong>เสียงเงียบเพียง 68dB</strong>
+              <p>ไม่ส่งเสียงดังรบกวนคนในบ้านและเพื่อนบ้าน</p>
+            </div>
+          </div>
+          <div class="video-feat-item" style="border-right: none;">
+            <div class="video-feat-icon"><i class="fa-solid fa-arrows-up-down"></i></div>
+            <div>
+              <strong>ปรับความสูงได้ 6 ระดับ</strong>
+              <p>25mm - 75mm ตามขนาดความยาวสนามหญ้า</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription Section (รับข่าวสารและสิทธิพิเศษ) -->
+    <section class="section newsletter-section">
+      <div class="newsletter-card">
+        <div class="newsletter-content">
+          <div class="newsletter-badge">
+            <i class="fa-solid fa-envelope-open-text"></i> OPO VIP Club
+          </div>
+          <h2 class="newsletter-title">รับข่าวสารและโปรโมชั่นพิเศษก่อนใคร</h2>
+          <p class="newsletter-desc">
+            ลงทะเบียนรับจดหมายข่าวสาร นวัตกรรมเครื่องตัดหญ้าใหม่ล่าสุด เคล็ดลับการดูแลสวนสวย พร้อมรับ <strong>โค้ดส่วนลดพิเศษ 10%</strong> ทันทีทางอีเมล
+          </p>
+          <form id="homeNewsletterForm" class="newsletter-form" onsubmit="handleNewsletterSubmit(event, 'homeNewsletterEmail')">
+            <div class="newsletter-input-group">
+              <i class="fa-solid fa-envelope newsletter-icon"></i>
+              <input type="email" id="homeNewsletterEmail" class="newsletter-input" placeholder="กรอกอีเมลของคุณ เช่น name@example.com" required>
+              <button type="submit" class="btn btn-primary newsletter-btn">
+                <span>สมัครรับข่าวสาร</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+            <div class="newsletter-features">
+              <span><i class="fa-solid fa-circle-check"></i> รับคูปองส่วนลด 10%</span>
+              <span><i class="fa-solid fa-circle-check"></i> อัปเดตสินค้าใหม่ก่อนใคร</span>
+              <span><i class="fa-solid fa-circle-check"></i> ยกเลิกได้ตลอดเวลา</span>
+            </div>
+          </form>
+        </div>
+        <div class="newsletter-decor-icon">
+          <i class="fa-solid fa-envelope-circle-check"></i>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 2: หน้าจุดเด่น (FEATURES) ==================== -->
+  <div id="page-features" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner">
+        <div class="page-header-badge"><i class="fa-solid fa-star"></i> Why Choose OPO</div>
+        <h1 class="page-header-title">ทำไมต้องเลือกใช้เครื่องตัดหญ้า OPO?</h1>
+        <p class="page-header-desc">ออกแบบด้วยเทคโนโลยีทันสมัย มอบประสบการณ์การดูแลสวนที่ง่าย สะดวก และประหยัดแรงที่สุด</p>
+      </div>
+
+      <section class="section" style="padding-top: 0;">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h3>แข็งแรง ทนทาน</h3>
+            <p>โครงสร้างผลิตจากวัสดุพรีเมียมอัลลอยด์ ทนต่อแรงกระแทกและสภาพอากาศเมืองไทย ใช้งานได้ยาวนานหลายปี ไม่เป็นสนิมง่าย</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-hand-pointer"></i>
+            </div>
+            <h3>ใช้งานง่าย สตาร์ทในปุ่มเดียว</h3>
+            <p>ไม่ต้องดึงสายสตาร์ทให้เหนื่อยหรือผสมน้ำมัน เพียงกดปุ่มเดียวพร้อมทำงานทันที น้ำหนักเบา ออกแบบตามหลักสรีรศาสตร์</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>ตัดเรียบเนียน ไม่มีสะดุด</h3>
+            <p>ใบมีดเหล็กกล้าเจียระไนความละเอียดสูง พร้อมมอเตอร์รอบสูง ทำให้หญ้าถูกตัดเรียบเนียนเสมอกันทุกตารางนิ้ว</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-house-chimney-window"></i>
+            </div>
+            <h3>เหมาะสำหรับพื้นที่รอบบ้าน</h3>
+            <p>เสียงเงียบไม่รบกวนเพื่อนบ้าน ไม่มีควันไอเสียที่เป็นอันตราย เหมาะกับบ้านพักอาศัย สวนหน้าบ้าน และทาวน์โฮม</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3>เป็นมิตรต่อสิ่งแวดล้อม 100%</h3>
+            <p>ขับเคลื่อนด้วยพลังงานไฟฟ้าบริสุทธิ์ ลดการปล่อยก๊าซคาร์บอน ช่วยให้อากาศในบริเวณบ้านของคุณบริสุทธิ์สดชื่น</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>รับประกันศูนย์ไทย 2 ปีเต็ม</h3>
+            <p>มั่นใจได้ในทุกการใช้งาน มีศูนย์บริการและอะไหล่แท้รองรับทั่วประเทศ พร้อมทีมช่างผู้เชี่ยวชาญให้คำแนะนำตลอดเวลา</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: หน้าแนะนำสินค้า (RECOMMENDED) ==================== -->
+  <div id="page-recommended" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner">
+        <div class="page-header-badge"><i class="fa-solid fa-crown" style="color: var(--accent);"></i> Editor's Choice</div>
+        <h1 class="page-header-title">สินค้าแนะนำพิเศษ (Recommended Picks)</h1>
+        <p class="page-header-desc">คัดสรร 3 รุ่นยอดฮิต ตอบโจทย์การใช้งานแต่ละประเภทอย่างสมบูรณ์แบบ ได้รับคะแนนรีวิวสูงสุด</p>
+      </div>
+
+      <section class="section" style="padding-top: 0;">
+        <div class="recommended-grid">
+          <!-- Pick 1: Best Seller for Standard Homes -->
+          <div class="rec-card featured-popular">
+            <div class="rec-ribbon"><i class="fa-solid fa-fire"></i> ยอดนิยมอันดับ 1</div>
+            <div class="rec-image-box">
+              <img src="images/opo_lawn_mower_1_1788367996528.jpg" alt="OPO PowerMow Pro 40V">
+              <span class="rec-suitability-tag"><i class="fa-solid fa-house"></i> เหมาะสำหรับบ้านเดี่ยวทั่วไป</span>
+            </div>
+            <div class="rec-content">
+              <div class="rec-header">
+                <span class="rec-category">เครื่องตัดหญ้าแบบเข็นไร้สาย</span>
+                <h3 class="rec-title">OPO PowerMow Pro 40V</h3>
+                <div class="rec-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <span>(4.9/5 • ผู้ใช้ 1,200+ ท่านแนะนำ)</span>
+                </div>
+              </div>
+              <p class="rec-desc">เครื่องตัดหญ้าเข็นพลังสูง ตัดเรียบเนียน ปรับความสูงได้ 5 ระดับ มอเตอร์เงียบ ประหยัดแรง</p>
+              
+              <div class="rec-highlights">
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> หน้ากว้างใบมีด 18 นิ้ว ตัดเร็วเสร็จไว</div>
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> แบตเตอรี่ 40V ทำงานต่อเนื่อง 45 นาที</div>
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> มีถังเก็บหญ้าในตัว 45 ลิตร เททิ้งง่าย</div>
+              </div>
+
+              <div class="rec-bottom">
+                <div class="rec-price-wrap">
+                  <span class="rec-price-label">ราคาพิเศษ</span>
+                  <div class="rec-price">฿8,900 <small>฿10,500</small></div>
+                </div>
+                <div class="rec-btn-group">
+                  <button class="btn btn-outline rec-view-btn" onclick="openQuickView(1)">
+                    <i class="fa-regular fa-eye"></i> ดูรายละเอียด
+                  </button>
+                  <button class="btn btn-primary rec-buy-btn" onclick="addToCart(1)">
+                    <i class="fa-solid fa-cart-plus"></i> สั่งซื้อทันที
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pick 2: Best for Value & Compact/Trim -->
+          <div class="rec-card featured-value">
+            <div class="rec-ribbon value-ribbon"><i class="fa-solid fa-feather"></i> น้ำหนักเบา คล่องตัว</div>
+            <div class="rec-image-box">
+              <img src="images/opo_lawn_mower_2_1788368012502.jpg" alt="OPO GrassTrimmer 20V">
+              <span class="rec-suitability-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> เหมาะสำหรับเล็มขอบกำแพง</span>
+            </div>
+            <div class="rec-content">
+              <div class="rec-header">
+                <span class="rec-category">เครื่องตัดหญ้าแบบสะพาย/ตัดขอบ</span>
+                <h3 class="rec-title">OPO GrassTrimmer 20V</h3>
+                <div class="rec-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <span>(4.8/5 • ซอกซอนยอดเยี่ยม)</span>
+                </div>
+              </div>
+              <p class="rec-desc">น้ำหนักเบา คล่องตัวสูง ออกแบบตามหลักสรีรศาสตร์ ผู้หญิงและผู้สูงวัยใช้งานได้ง่ายดาย</p>
+              
+              <div class="rec-highlights">
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> น้ำหนักเบาเพียง 2.4 กก. ด้ามปรับยืดหดได้</div>
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> หัวตัดปรับมุมได้ 90 องศา สำหรับตัดขอบทางเดิน</div>
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> ใบมีดไนลอน + ใบมีดสเตนเลสแถมฟรี</div>
+              </div>
+
+              <div class="rec-bottom">
+                <div class="rec-price-wrap">
+                  <span class="rec-price-label">ราคาพิเศษ</span>
+                  <div class="rec-price">฿3,200 <small>฿3,900</small></div>
+                </div>
+                <div class="rec-btn-group">
+                  <button class="btn btn-outline rec-view-btn" onclick="openQuickView(2)">
+                    <i class="fa-regular fa-eye"></i> ดูรายละเอียด
+                  </button>
+                  <button class="btn btn-primary rec-buy-btn" onclick="addToCart(2)">
+                    <i class="fa-solid fa-cart-plus"></i> สั่งซื้อทันที
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pick 3: Best Smart Innovation -->
+          <div class="rec-card featured-smart">
+            <div class="rec-ribbon smart-ribbon"><i class="fa-solid fa-microchip"></i> นวัตกรรม AI อัจฉริยะ</div>
+            <div class="rec-image-box">
+              <img src="images/opo_lawn_mower_3_1788368032531.jpg" alt="OPO RoboMow Smart X5">
+              <span class="rec-suitability-tag"><i class="fa-solid fa-robot"></i> สวนสวยอัตโนมัติ 100%</span>
+            </div>
+            <div class="rec-content">
+              <div class="rec-header">
+                <span class="rec-category">หุ่นยนต์ตัดหญ้าอัตโนมัติ</span>
+                <h3 class="rec-title">OPO RoboMow Smart X5</h3>
+                <div class="rec-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <span>(5.0/5 • สะดวกสบายสูงสุด)</span>
+                </div>
+              </div>
+              <p class="rec-desc">ตัดหญ้าเองอัตโนมัติ ไม่ต้องตากแดด ควบคุมและตั้งเวลาการทำงานผ่านแอปสมาร์ทโฟน</p>
+              
+              <div class="rec-highlights">
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> เซนเซอร์หลบสิ่งกีดขวาง + กลับแท่นชาร์จเอง</div>
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> ระบบกันน้ำ IPX5 ทำงานได้ทุกสภาพอากาศ</div>
+                <div class="rec-hl-item"><i class="fa-solid fa-check"></i> เสียงเงียบสนิท ไม่รบกวนเวลาพักผ่อน</div>
+              </div>
+
+              <div class="rec-bottom">
+                <div class="rec-price-wrap">
+                  <span class="rec-price-label">ราคาพิเศษ</span>
+                  <div class="rec-price">฿24,900 <small>฿28,900</small></div>
+                </div>
+                <div class="rec-btn-group">
+                  <button class="btn btn-outline rec-view-btn" onclick="openQuickView(3)">
+                    <i class="fa-regular fa-eye"></i> ดูรายละเอียด
+                  </button>
+                  <button class="btn btn-primary rec-buy-btn" onclick="addToCart(3)">
+                    <i class="fa-solid fa-cart-plus"></i> สั่งซื้อทันที
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: หน้าโปรโมชั่น (FLASH DEAL) ==================== -->
+  <div id="page-flash-deal" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner">
+        <div class="page-header-badge"><i class="fa-solid fa-fire" style="color: #ef4444;"></i> Hot Promotion 2026</div>
+        <h1 class="page-header-title">โปรโมชั่นและดีลพิเศษสุดคุ้ม</h1>
+        <p class="page-header-desc">ข้อเสนอพิเศษประจำสัปดาห์ ส่วนลดสูงสุด 30% พร้อมของแถมฟรีจัดส่งด่วนทั่วประเทศ</p>
+      </div>
+
+      <section class="section" style="padding-top: 0;">
+        <div class="flash-deal-banner">
+          <div class="flash-deal-content">
+            <span class="flash-badge"><i class="fa-solid fa-fire"></i> FLASH SALE ประจำสัปดาห์</span>
+            <h2 style="font-size: 2.2rem; font-weight: 700; margin: 10px 0;">OPO RoboMow Smart X5</h2>
+            <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.5rem;">
+              หุ่นยนต์ตัดหญ้าอัจฉริยะ ควบคุมผ่านมือถือ ลดพิเศษ ฿4,000 พร้อมแถมฟรีชุดใบมีดไททาเนียม 1 ชุด และจัดส่งฟรีทั่วไทย!
+            </p>
+            <div class="flash-price-wrap">
+              <div class="flash-price">฿24,900 <small>฿28,900</small></div>
+              <button class="btn btn-primary" onclick="addToCart(3)" style="font-weight: 700;">
+                <i class="fa-solid fa-cart-plus"></i> สั่งซื้อดีลพิเศษนี้ทันที
+              </button>
+            </div>
+          </div>
+          <div class="flash-deal-image">
+            <img src="images/opo_lawn_mower_3_1788368032531.jpg" alt="Flash Deal OPO RoboMow">
+          </div>
+        </div>
+
+        <div style="margin-top: 3rem; background: #ffffff; border: 1.5px solid var(--border-color); border-radius: 18px; padding: 2rem; box-shadow: var(--shadow-sm);">
+          <h3 style="margin-bottom: 1rem; color: var(--text-main);"><i class="fa-solid fa-gift" style="color: var(--primary);"></i> สิทธิพิเศษเมื่อสั่งซื้อวันนี้</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <i class="fa-solid fa-circle-check" style="color: var(--primary); font-size: 1.2rem;"></i>
+              <span style="font-size: 0.95rem;">จัดส่งด่วนฟรี 1-2 วันทำการ</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <i class="fa-solid fa-circle-check" style="color: var(--primary); font-size: 1.2rem;"></i>
+              <span style="font-size: 0.95rem;">รับประกันศูนย์ไทย 2 ปีเต็ม</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <i class="fa-solid fa-circle-check" style="color: var(--primary); font-size: 1.2rem;"></i>
+              <span style="font-size: 0.95rem;">ผ่อนชำระ 0% สูงสุด 10 เดือน</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <i class="fa-solid fa-circle-check" style="color: var(--primary); font-size: 1.2rem;"></i>
+              <span style="font-size: 0.95rem;">เปลี่ยนเครื่องใหม่ใน 7 วัน</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 5: หน้าช่วยเลือกรุ่น (QUIZ) ==================== -->
+  <div id="page-quiz" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner">
+        <div class="page-header-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Smart Product Finder</div>
+        <h1 class="page-header-title">เครื่องมือช่วยเลือกรุ่นที่ตอบโจทย์คุณที่สุด</h1>
+        <p class="page-header-desc">ตอบคำถามเพียง 3 ข้อ เพื่อให้ระบบค้นหาและแนะนำเครื่องตัดหญ้า OPO ที่เหมาะกับพื้นที่และงบประมาณของคุณ</p>
+      </div>
+
+      <section class="section" style="padding-top: 0;">
+        <div class="quiz-container" id="quizContainer">
+          <!-- Steps Progress Bar -->
+          <div class="quiz-progress-bar">
+            <div class="quiz-step-indicator active" id="stepIndicator1">
+              <span class="step-num">1</span>
+              <span class="step-label">ขนาดพื้นที่สวน</span>
+            </div>
+            <div class="quiz-step-line"></div>
+            <div class="quiz-step-indicator" id="stepIndicator2">
+              <span class="step-num">2</span>
+              <span class="step-label">ลักษณะการใช้งาน</span>
+            </div>
+            <div class="quiz-step-line"></div>
+            <div class="quiz-step-indicator" id="stepIndicator3">
+              <span class="step-num">3</span>
+              <span class="step-label">งบประมาณที่ต้องการ</span>
+            </div>
+          </div>
+
+          <!-- Question Step 1 -->
+          <div class="quiz-step-content active" id="quizStep1">
+            <h3 class="quiz-question"><i class="fa-solid fa-tree" style="color: var(--primary);"></i> 1. ขนาดพื้นที่สวนหรือสนามหญ้าของคุณประมาณเท่าใด?</h3>
+            <div class="quiz-options-grid">
+              <div class="quiz-option-card" onclick="selectQuizOption('area', 'small', this)">
+                <div class="option-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                <div class="option-title">ขนาดเล็ก (ไม่เกิน 150 ตร.ม.)</div>
+                <div class="option-desc">สวนหน้าบ้าน ทาวน์โฮม หรือพื้นที่จำกัด</div>
+              </div>
+              <div class="quiz-option-card" onclick="selectQuizOption('area', 'medium', this)">
+                <div class="option-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+                <div class="option-title">ขนาดกลาง (150 - 400 ตร.ม.)</div>
+                <div class="option-desc">บ้านเดี่ยว สนามหญ้ารอบบ้านทั่วไป</div>
+              </div>
+              <div class="quiz-option-card" onclick="selectQuizOption('area', 'large', this)">
+                <div class="option-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                <div class="option-title">ขนาดใหญ่ (มากกว่า 400 ตร.ม.)</div>
+                <div class="option-desc">สนามกว้าง ไร่ สวนผลไม้ หรือพื้นที่รกชัฏ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Step 2 -->
+          <div class="quiz-step-content" id="quizStep2" style="display: none;">
+            <h3 class="quiz-question"><i class="fa-solid fa-sliders" style="color: var(--primary);"></i> 2. คุณต้องการความสะดวกสบายหรือลักษณะการตัดแบบไหน?</h3>
+            <div class="quiz-options-grid">
+              <div class="quiz-option-card" onclick="selectQuizOption('preference', 'auto', this)">
+                <div class="option-icon"><i class="fa-solid fa-robot"></i></div>
+                <div class="option-title">ตัดอัตโนมัติ ไม่ต้องออกแรง</div>
+                <div class="option-desc">หุ่นยนต์ดูแลสวนเอง สั่งการผ่านมือถือ เงียบสนิท</div>
+              </div>
+              <div class="quiz-option-card" onclick="selectQuizOption('preference', 'neat', this)">
+                <div class="option-icon"><i class="fa-solid fa-border-all"></i></div>
+                <div class="option-title">ตัดเนียน เรียบเสมอกันทุกจุด</div>
+                <div class="option-desc">เข็นตัดอย่างเพลิดเพลิน เก็บหญ้าสะอาด มีถังเก็บ</div>
+              </div>
+              <div class="quiz-option-card" onclick="selectQuizOption('preference', 'lightweight', this)">
+                <div class="option-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+                <div class="option-title">น้ำหนักเบา คล่องตัว เข้าซอกมุม</div>
+                <div class="option-desc">ตัดเล็มขอบกำแพง ด้ามจับยาว ผู้หญิง/ผู้สูงวัยใช้สบาย</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Step 3 -->
+          <div class="quiz-step-content" id="quizStep3" style="display: none;">
+            <h3 class="quiz-question"><i class="fa-solid fa-coins" style="color: var(--primary);"></i> 3. งบประมาณที่คุณตั้งไว้ประมาณเท่าใด?</h3>
+            <div class="quiz-options-grid">
+              <div class="quiz-option-card" onclick="selectQuizOption('budget', 'budget', this)">
+                <div class="option-icon"><i class="fa-solid fa-tag"></i></div>
+                <div class="option-title">ประหยัดคุ้มค่า (ต่ำกว่า 5,000 บาท)</div>
+                <div class="option-desc">เน้นรุ่นราคาจับต้องได้ ใช้งานคล่องตัว</div>
+              </div>
+              <div class="quiz-option-card" onclick="selectQuizOption('budget', 'standard', this)">
+                <div class="option-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="option-title">มาตรฐานยอดนิยม (5,000 - 15,000 บาท)</div>
+                <div class="option-desc">ทรงพลัง ครบครัน ทนทาน ตัดหญ้าได้เร็ว</div>
+              </div>
+              <div class="quiz-option-card" onclick="selectQuizOption('budget', 'premium', this)">
+                <div class="option-icon"><i class="fa-solid fa-crown"></i></div>
+                <div class="option-title">ระดับพรีเมียม / อัจฉริยะ (15,000+ บาท)</div>
+                <div class="option-desc">เทคโนโลยีล้ำสมัย มอเตอร์ระดับสูง หรือหุ่นยนต์</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Navigation Buttons -->
+          <div class="quiz-nav-actions">
+            <button type="button" class="btn btn-outline" id="quizPrevBtn" onclick="prevQuizStep()" style="display: none;">
+              <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ
+            </button>
+            <button type="button" class="btn btn-primary" id="quizNextBtn" onclick="nextQuizStep()" disabled>
+              ถัดไป <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Result Container (Hidden until completed) -->
+          <div class="quiz-result-view" id="quizResultView" style="display: none;">
+            <div class="quiz-result-header">
+              <div class="quiz-match-badge"><i class="fa-solid fa-check-circle"></i> ผลการวิเคราะห์ที่ตรงกับคุณที่สุด</div>
+              <h3 id="recommendationTitle">รุ่นที่แนะนำสำหรับคุณ</h3>
+              <p id="recommendationReason" style="color: var(--text-muted); font-size: 0.95rem; margin-top: 5px;"></p>
+            </div>
+
+            <div class="quiz-result-card" id="quizResultCard">
+              <!-- Dynamically inserted recommended product card -->
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <button class="btn btn-outline" onclick="resetQuiz()">
+                <i class="fa-solid fa-arrow-rotate-right"></i> ทำแบบประเมินใหม่อีกครั้ง
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 6: หน้าสินค้าทั้งหมด (PRODUCTS) ==================== -->
+  <div id="page-products" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner">
+        <div class="page-header-badge"><i class="fa-solid fa-layer-group"></i> OPO Lineup</div>
+        <h1 class="page-header-title">สินค้าเครื่องตัดหญ้าไฟฟ้า OPO ทั้งหมด</h1>
+        <p class="page-header-desc">เลือกชมเครื่องตัดหญ้าไฟฟ้าประสิทธิภาพสูง ตอบสนองทุกขนาดพื้นที่และสไตล์การดูแลสวน</p>
+      </div>
+
+      <section class="section" style="padding-top: 0;">
+        <!-- Filter Category Bar & Management Action -->
+        <div class="filter-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="filter-btn active" onclick="filterProducts('all')"><i class="fa-solid fa-layer-group"></i> ทั้งหมด</button>
+            <button class="filter-btn" onclick="filterProducts('push')"><i class="fa-solid fa-car-side"></i> แบบเข็น (Push Mower)</button>
+            <button class="filter-btn" onclick="filterProducts('trimmer')"><i class="fa-solid fa-wand-sparkles"></i> แบบสะพาย/ตัดขอบ</button>
+            <button class="filter-btn" onclick="filterProducts('robot')"><i class="fa-solid fa-robot"></i> หุ่นยนต์อัจฉริยะ</button>
+          </div>
+          <button class="btn btn-primary" onclick="openAddProductModal()" style="background: linear-gradient(135deg, #10b981, #059669); border: none; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
+            <i class="fa-solid fa-plus"></i> เพิ่มสินค้าใหม่
+          </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Dynamically filled by js/main.js -->
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 7: หน้ารีวิวลูกค้า (REVIEWS) ==================== -->
+  <div id="page-reviews" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner">
+        <div class="page-header-badge"><i class="fa-solid fa-star" style="color: var(--accent);"></i> Real Reviews</div>
+        <h1 class="page-header-title">รีวิวความประทับใจจากลูกค้าจริง</h1>
+        <p class="page-header-desc">คะแนนความพึงพอใจ 4.9/5 จากผู้ใช้งานจริงกว่า 2,500+ ครัวเรือนทั่วประเทศ</p>
+      </div>
+
+      <section class="section" style="padding-top: 0;">
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">"สั่งรุ่น RoboMow X5 มาใช้กับสวนหลังบ้าน สะดวกสบายมาก ไม่ต้องตากแดดตัดเองอีกต่อไป เสียงเงียบมาก แนะนำเลยครับ คุ้มราคาจริง"</p>
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">พ</div>
+              <div>
+                <h5>คุณพิชัย รัตนโชติ</h5>
+                <span><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> ยืนยันการสั่งซื้อแล้ว (จ.นนทบุรี)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">"เครื่องตัดหญ้าเข็น 40V ตัดง่าย เบาแรงมาก หญ้าขาดเรียบเนียน ถุงเก็บหญ้าเทง่ายมาก ผู้หญิงอย่างเราใช้คนเดียวได้สบายๆ ส่งของไว แพ็คมาดีมาก"</p>
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">ณ</div>
+              <div>
+                <h5>คุณณิชา วงศ์สุวรรณ</h5>
+                <span><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> ยืนยันการสั่งซื้อแล้ว (จ.เชียงใหม่)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="review-text">"ใช้รุ่นสะพาย 20V ตัดเล็มขอบกำแพงกับทางเดินหิน เข้าซอกเล็กๆ ได้ดีมาก แบตเตอรี่อึดดี ตัวช่วยเลือกรุ่นในเว็บแม่นยำมากครับ ประทับใจ"</p>
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">ธ</div>
+              <div>
+                <h5>คุณธนกร สุขประเสริฐ</h5>
+                <span><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> ยืนยันการสั่งซื้อแล้ว (กรุงเทพฯ)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 8: หน้าติดต่อเรา (CONTACT) ==================== -->
+  <div id="page-contact" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner">
+        <div class="page-header-badge"><i class="fa-solid fa-headset"></i> Contact Us</div>
+        <h1 class="page-header-title">ติดต่อศูนย์บริการลูกค้า OPO</h1>
+        <p class="page-header-desc">ยินดีให้คำปรึกษา สอบถามข้อมูลสินค้า บริการหลังการขาย และการรับประกันตลอด 24 ชั่วโมง</p>
+      </div>
+
+      <section class="section" style="padding-top: 0;">
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-main);">ข้อมูลการติดต่อ</h3>
+            
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <h5 style="margin-bottom: 2px;">เบอร์โทรศัพท์สายด่วน</h5>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">02-999-8888 (ทุกวัน 08:00 - 20:00 น.)</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h5 style="margin-bottom: 2px;">อีเมลติดต่อ</h5>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">support@opo-mower.com</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h5 style="margin-bottom: 2px;">ศูนย์บริการ OPO Headquarter</h5>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">อาคาร OPO Green Tower ถ.สุขุมวิท กรุงเทพมหานคร 10110</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h5 style="margin-bottom: 2px;">เวลาทำการ</h5>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">จันทร์ - เสาร์: 08:30 - 17:30 น.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">ส่งข้อความหาเรา / ส่งอีเมล</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">ส่งข้อมูลเข้ากล่องข้อความอีเมลจริงผ่านระบบ PHP Mailer</p>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contactName">ชื่อของคุณ <span style="color:#ef4444;">*</span></label>
+                  <input type="text" id="contactName" class="form-control" placeholder="คุณสมชาย" required>
+                </div>
+                <div class="form-group">
+                  <label for="contactPhone">เบอร์โทรติดต่อ</label>
+                  <input type="tel" id="contactPhone" class="form-control" placeholder="08XXXXXXXX">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contactEmail">อีเมลของคุณ (สำหรับติดต่อกลับ) <span style="color:#ef4444;">*</span></label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="your_email@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="contactRecipient">ส่งข้อความไปที่อีเมล</label>
+                  <input type="email" id="contactRecipient" class="form-control" placeholder="เว้นว่างเพื่อส่งถึง support@opo-mower.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">เรื่องที่ต้องการติดต่อ <span style="color:#ef4444;">*</span></label>
+                <input type="text" id="contactSubject" class="form-control" placeholder="เช่น สอบถามรุ่นสินค้า, แจ้งซ่อม/รับประกัน" required>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">ข้อความรายละเอียด <span style="color:#ef4444;">*</span></label>
+                <textarea id="contactMessage" class="form-control" rows="4" placeholder="พิมพ์รายละเอียดที่ต้องการสอบถามหรือข้อความที่ต้องการส่งที่นี่..." required style="resize: vertical;"></textarea>
+              </div>
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem;">
+                <i class="fa-solid fa-paper-plane"></i> ส่งข้อความไปยังอีเมล
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 9: หน้าเข้าสู่ระบบ / สมัครสมาชิก (AUTH) ==================== -->
+  <div id="page-auth" class="page-view">
+    <div class="page-container">
+      <div class="page-header-banner" style="margin-bottom: 2rem;">
+        <div class="page-header-badge"><i class="fa-solid fa-shield-halved"></i> OPO Membership</div>
+        <h1 class="page-header-title">ระบบสมาชิก OPO Member Club</h1>
+        <p class="page-header-desc">สมัครสมาชิกเพื่อรับสิทธิประโยชน์ รับประกันศูนย์ OPO 2 ปีเต็ม และติดตามสถานะคำสั่งซื้อ</p>
+      </div>
+
+      <div class="auth-layout-grid">
+        
+        <!-- ฝั่งซ้าย: กล่องสิทธิประโยชน์สมาชิก (Perks & Benefits) -->
+        <div class="auth-benefits-card">
+          <div class="benefits-badge">
+            <i class="fa-solid fa-crown"></i> สิทธิพิเศษสำหรับสมาชิก
+          </div>
+          <h2 style="color: #fff; font-size: 1.5rem; margin: 12px 0 8px; font-weight: 700;">
+            ดูแลสวนแบบมือโปรกับ <span style="color: #34d399;">OPO Mower</span>
+          </h2>
+          <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">
+            ลงทะเบียนง่ายๆ ใน 1 นาที เชื่อมต่อฐานข้อมูลปลอดภัย ข้อมูลของคุณได้รับการปกป้องตามมาตรฐาน PDPA
+          </p>
+
+          <div class="auth-perk-list">
+            <div class="auth-perk-item">
+              <div class="auth-perk-icon"><i class="fa-solid fa-shield-heart"></i></div>
+              <div>
+                <h4>รับประกันศูนย์ไทย 2 ปีเต็ม</h4>
+                <p>เปลี่ยนเครื่องใหม่ทันทีใน 7 วัน หากพบปัญหาจากการผลิต</p>
+              </div>
+            </div>
+
+            <div class="auth-perk-item">
+              <div class="auth-perk-icon"><i class="fa-solid fa-truck-fast"></i></div>
+              <div>
+                <h4>จัดส่งฟรีทั่วประเทศ</h4>
+                <p>บริการจัดส่งด่วน 1-2 วัน พร้อมมีระบบเก็บเงินปลายทาง</p>
+              </div>
+            </div>
+
+            <div class="auth-perk-item">
+              <div class="auth-perk-icon"><i class="fa-solid fa-tags"></i></div>
+              <div>
+                <h4>ส่วนลด Flash Deal พิเศษ</h4>
+                <p>รับโค้ดส่วนลดพิเศษเฉพาะสมาชิกสูงสุด 30% ทุกเดือน</p>
+              </div>
+            </div>
+
+            <div class="auth-perk-item">
+              <div class="auth-perk-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div>
+                <h4>เช็คประวัติและสถานะคำสั่งซื้อ</h4>
+                <p>ดูประวัติการสั่งซื้อ และดาวน์โหลดใบรับประกันอิเล็กทรอนิกส์ได้ตลอด 24 ชม.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.8rem; padding: 14px 18px; background: rgba(255,255,255,0.04); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px;">
+            <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i>
+            <span style="font-size: 0.82rem; color: #cbd5e1;">ระบบรักษาความปลอดภัยฐานข้อมูล MySQL เข้ารหัสรหัสผ่านด้วยเทคโนโลยี BCRYPT มาตรฐานสากล</span>
+          </div>
+        </div>
+
+        <!-- ฝั่งขวา: ฟอร์มสมัครสมาชิก / เข้าสู่ระบบ (Auth Card) -->
+        <div class="auth-card-main">
+          <div class="auth-page-tabs">
+            <button type="button" class="auth-tab-btn" onclick="switchAuthPageTab('login')">
+              <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
+            </button>
+            <button type="button" class="auth-tab-btn active" onclick="switchAuthPageTab('register')">
+              <i class="fa-solid fa-user-plus"></i> สมัครสมาชิกใหม่
+            </button>
+          </div>
+
+          <!-- ฟอร์มเข้าสู่ระบบ (LOGIN) -->
+          <div id="pageLoginForm" style="display: none;">
+            <div style="margin-bottom: 1.2rem;">
+              <h3 style="color: var(--text-main); font-size: 1.3rem; margin-bottom: 4px;">ยินดีต้อนรับกลับมา</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">กรอกอีเมลหรือเบอร์โทรศัพท์เพื่อเข้าใช้งานบัญชีของคุณ</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label for="pageLoginEmail"><i class="fa-solid fa-envelope"></i> อีเมล หรือ เบอร์โทรศัพท์ *</label>
+                <input type="text" id="pageLoginEmail" class="form-control" placeholder="เช่น your_email@example.com หรือ 0812345678" required>
+              </div>
+
+              <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <label for="pageLoginPassword" style="margin-bottom: 0;"><i class="fa-solid fa-lock"></i> รหัสผ่าน *</label>
+                  <a href="javascript:void(0)" onclick="showToast('กรุณาติดต่อศูนย์บริการลูกค้า 02-999-8888 เพื่อขอรีเซ็ตรหัสผ่าน');" style="font-size: 0.8rem; color: var(--primary);">ลืมรหัสผ่าน?</a>
+                </div>
+                <div style="position: relative;">
+                  <input type="password" id="pageLoginPassword" class="form-control" placeholder="กรอกรหัสผ่านของคุณ" required style="padding-right: 40px;">
+                  <button type="button" onclick="togglePasswordVisibility('pageLoginPassword', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.2rem; justify-content: center; padding: 0.85rem; font-size: 1rem; border-radius: 10px;">
+                <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
+              </button>
+
+              <div style="text-align: center; margin-top: 1.2rem; font-size: 0.88rem; color: var(--text-muted);">
+                ยังไม่มีบัญชีสมาชิก? <a href="javascript:void(0)" onclick="switchAuthPageTab('register')" style="color: var(--primary); font-weight: 600;">สมัครสมาชิกใหม่ที่นี่</a>
+              </div>
+            </form>
+          </div>
+
+          <!-- ฟอร์มสมัครสมาชิกใหม่ (REGISTER) -->
+          <div id="pageRegisterForm" style="display: block;">
+            <div style="margin-bottom: 1.2rem;">
+              <h3 style="color: var(--text-main); font-size: 1.3rem; margin-bottom: 4px;">สร้างบัญชีสมาชิก OPO</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">กรอกข้อมูลเพื่อลงทะเบียนรับประกันสินค้าและสิทธิประโยชน์ฟรี</p>
+            </div>
+
+            <form onsubmit="handleRegister(event)">
+              <div class="form-group">
+                <label for="pageRegName"><i class="fa-solid fa-user"></i> ชื่อ-นามสกุล ผู้ใช้งาน *</label>
+                <input type="text" id="pageRegName" class="form-control" placeholder="เช่น สมชาย ใจดี" required>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pageRegEmail"><i class="fa-solid fa-envelope"></i> อีเมล (Email) *</label>
+                  <input type="email" id="pageRegEmail" class="form-control" placeholder="name@example.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="pageRegPhone"><i class="fa-solid fa-phone"></i> เบอร์โทรศัพท์มือถือ *</label>
+                  <input type="tel" id="pageRegPhone" class="form-control" placeholder="เช่น 0812345678" pattern="[0-9]{9,10}" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pageRegPassword"><i class="fa-solid fa-lock"></i> ตั้งรหัสผ่าน (Password) *</label>
+                <div style="position: relative;">
+                  <input type="password" id="pageRegPassword" class="form-control" placeholder="ความยาวอย่างน้อย 6 ตัวอักษร" required minlength="6" style="padding-right: 40px;">
+                  <button type="button" onclick="togglePasswordVisibility('pageRegPassword', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Terms and Conditions Checkbox -->
+              <div class="form-terms-wrap" style="background: rgba(0,0,0,0.02); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 10px;">
+                <label class="terms-checkbox-label" style="margin-bottom: 0; font-size: 0.85rem; display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                  <input type="checkbox" id="pageRegTerms" required style="margin-top: 3px;">
+                  <span>ฉันได้อ่านและยินยอมรับ <a href="javascript:void(0)" onclick="openTermsModal()" style="color: var(--primary); font-weight: 500; text-decoration: underline;">ข้อกำหนดและเงื่อนไขการให้บริการ</a> รวมถึงนโยบายการคุ้มครองข้อมูลส่วนบุคคล (PDPA)</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.4rem; justify-content: center; padding: 0.9rem; font-size: 1.05rem; border-radius: 10px; background: linear-gradient(135deg, #10b981, #059669); border: none; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);">
+                <i class="fa-solid fa-user-plus"></i> สมัครสมาชิกและเปิดใช้งานบัญชี
+              </button>
+
+              <div style="text-align: center; margin-top: 1.2rem; font-size: 0.88rem; color: var(--text-muted);">
+                มีบัญชีสมาชิกอยู่แล้ว? <a href="javascript:void(0)" onclick="switchAuthPageTab('login')" style="color: var(--primary); font-weight: 600;">เข้าสู่ระบบที่นี่</a>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MODALS (CART, QUICK VIEW, SHIPPING, ORDER HISTORY, TERMS) ==================== -->
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-container quick-view-modal-container">
+      <button class="modal-close" onclick="closeQuickViewModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div id="quickViewContent">
+        <!-- Dynamically filled -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-container cart-modal-container">
+      <button class="modal-close" onclick="closeCartModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="form-header" style="text-align: left; margin-bottom: 1rem;">
+        <h3 style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-cart-shopping" style="color: var(--primary);"></i> ตะกร้าสินค้าของคุณ
+        </h3>
+        <p id="cartItemsSubtitle">รายการสินค้าที่เลือกไว้</p>
+      </div>
+
+      <!-- Items List Container -->
+      <div class="cart-items-list" id="cartItemsList">
+        <!-- Filled dynamically -->
+      </div>
+
+      <!-- Summary and Actions -->
+      <div id="cartSummaryContainer" style="display: none;">
+        <div class="cart-summary">
+          <div class="cart-summary-row">
+            <span>จำนวนทั้งหมด:</span>
+            <span id="cartSummaryCount">0 ชิ้น</span>
+          </div>
+          <div class="cart-summary-row cart-summary-total">
+            <span>ยอดรวมทั้งสิ้น:</span>
+            <span class="highlight" id="cartSummaryTotal">฿0</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 1.2rem;">
+          <button class="btn btn-outline" onclick="clearCart()" style="flex: 1; justify-content: center;">
+            <i class="fa-solid fa-trash-can"></i> ล้างตะกร้า
+          </button>
+          <button class="btn btn-primary" onclick="proceedToShipping()" style="flex: 2; justify-content: center;">
+            <i class="fa-solid fa-truck-fast"></i> สั่งซื้อและกรอกที่อยู่จัดส่ง
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shipping Address & Checkout Modal -->
+  <div class="modal-overlay" id="shippingModal">
+    <div class="modal-container shipping-modal-container">
+      <button class="modal-close" onclick="closeShippingModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="form-header" style="text-align: left; margin-bottom: 1.2rem;">
+        <h3 style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-truck-ramp-box" style="color: var(--primary);"></i> ข้อมูลที่อยู่จัดส่งสินค้า
+        </h3>
+        <p>กรุณากรอกที่อยู่และข้อมูลผู้รับสำหรับจัดส่งสินค้า OPO</p>
+      </div>
+
+      <form id="shippingForm" onsubmit="handleShippingSubmit(event)">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="shipName"><i class="fa-solid fa-user" style="color: var(--primary);"></i> ชื่อ-นามสกุล ผู้รับ *</label>
+            <input type="text" id="shipName" class="form-control" placeholder="เช่น นายสมชาย สวนสวย" required>
+          </div>
+          <div class="form-group">
+            <label for="shipPhone"><i class="fa-solid fa-phone" style="color: var(--primary);"></i> เบอร์โทรศัพท์ติดต่อ *</label>
+            <input type="tel" id="shipPhone" class="form-control" placeholder="08XXXXXXXX" pattern="[0-9]{9,10}" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="shipAddress"><i class="fa-solid fa-house" style="color: var(--primary);"></i> บ้านเลขที่ / หมู่บ้าน / ซอย / ถนน *</label>
+          <input type="text" id="shipAddress" class="form-control" placeholder="เช่น 123/45 หมู่บ้านพฤกษา ซอย 5 ถ.สุขุมวิท" required>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="shipSubdistrict">ตำบล / แขวง *</label>
+            <input type="text" id="shipSubdistrict" class="form-control" placeholder="เช่น บางนา" required>
+          </div>
+          <div class="form-group">
+            <label for="shipDistrict">อำเภอ / เขต *</label>
+            <input type="text" id="shipDistrict" class="form-control" placeholder="เช่น บางนา" required>
+          </div>
+          <div class="form-group">
+            <label for="shipProvince">จังหวัด *</label>
+            <input type="text" id="shipProvince" class="form-control" placeholder="เช่น กรุงเทพมหานคร" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="shipZipcode">รหัสไปรษณีย์ *</label>
+            <input type="text" id="shipZipcode" class="form-control" placeholder="10260" pattern="[0-9]{5}" required>
+          </div>
+          <div class="form-group">
+            <label for="shipPayment">ช่องทางการชำระเงิน *</label>
+            <select id="shipPayment" class="form-control" style="cursor: pointer;">
+              <option value="cod">เก็บเงินปลายทาง (COD)</option>
+              <option value="transfer">โอนเงินผ่านธนาคาร / PromptPay</option>
+              <option value="credit">บัตรเครดิต / เดบิต</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="shipNote"><i class="fa-solid fa-message" style="color: var(--text-muted);"></i> หมายเหตุเพิ่มเติมสำหรับการจัดส่ง (ถ้ามี)</label>
+          <input type="text" id="shipNote" class="form-control" placeholder="เช่น ฝากไว้ที่ป้อม รปภ., โทรแจ้งก่อนส่ง 15 นาที">
+        </div>
+
+        <!-- Order Summary Box -->
+        <div class="shipping-order-summary">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span>ยอดชำระรวม:</span>
+            <span id="shipOrderTotal" style="color: var(--primary); font-weight: 700; font-size: 1.1rem;">฿0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+            <span>การจัดส่ง:</span>
+            <span style="color: var(--primary);">ส่งฟรีทั่วไทย (Kerry / Flash Express)</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 1.2rem;">
+          <button type="button" class="btn btn-outline" onclick="backToCart()" style="flex: 1; justify-content: center;">
+            <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ
+          </button>
+          <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center;">
+            <i class="fa-solid fa-circle-check"></i> ยืนยันการสั่งซื้อและจัดส่ง
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div class="modal-overlay" id="addProductModal">
+    <div class="modal-container" style="max-width: 580px;">
+      <button class="modal-close" onclick="closeAddProductModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="form-header" style="text-align: left; margin-bottom: 1.2rem;">
+        <h3 style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> เพิ่มสินค้าเครื่องตัดหญ้าใหม่
+        </h3>
+        <p>บันทึกข้อมูลสินค้าลงสู่ฐานข้อมูล MySQL โดยตรง</p>
+      </div>
+
+      <form id="addProductForm" onsubmit="handleAddProductSubmit(event)">
+        <div class="form-group">
+          <label><i class="fa-solid fa-tag"></i> ชื่อรุ่นสินค้า *</label>
+          <input type="text" id="newProdName" placeholder="เช่น OPO PowerMax 60V Turbo" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label><i class="fa-solid fa-shapes"></i> หมวดหมู่สินค้า *</label>
+            <select id="newProdCategory" onchange="handleCategoryChange(this.value)" required style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); outline: none;">
+              <option value="push">เครื่องตัดหญ้าแบบเข็น (Push)</option>
+              <option value="trimmer">เครื่องตัดหญ้าสายสะพาย (Trimmer)</option>
+              <option value="robot">หุ่นยนต์ตัดหญ้า (Robot)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-palette"></i> สีของตัวเครื่อง</label>
+            <input type="text" id="newProdColorName" placeholder="เช่น Emerald Green (เขียวมรกต)" value="Emerald Green (เขียวมรกต)">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label><i class="fa-solid fa-baht-sign"></i> ราคาขายจริง (บาท) *</label>
+            <input type="number" id="newProdPrice" placeholder="เช่น 8900" required min="100">
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-tag"></i> ราคาเต็มเดิม (บาท)</label>
+            <input type="number" id="newProdOriginalPrice" placeholder="เช่น 10500" min="100">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label><i class="fa-solid fa-bolt"></i> สเปกกำลัง/แบตเตอรี่</label>
+            <input type="text" id="newProdPower" placeholder="เช่น 40V Lithium-Ion" value="40V Lithium-Ion">
+          </div>
+          <div class="form-group">
+            <label><i class="fa-solid fa-ruler-horizontal"></i> ขนาดหน้ากว้างใบมีด</label>
+            <input type="text" id="newProdDeckWidth" placeholder="เช่น 18 นิ้ว" value="18 นิ้ว">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-image"></i> รูปภาพสินค้า</label>
+          <select id="newProdImage" style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); outline: none;">
+            <option value="images/opo_lawn_mower_1_1788367996528.jpg">แบบเข็นเขียว (OPO PowerMow 1)</option>
+            <option value="images/opo_lawn_mower_4_1788368047861.jpg">แบบเข็นแดงสปอร์ต (OPO Heavy-Duty 4)</option>
+            <option value="images/opo_lawn_mower_2_1788368012502.jpg">แบบสะพาย/ด้ามยาว (OPO Trimmer 2)</option>
+            <option value="images/opo_lawn_mower_3_1788368032531.jpg">หุ่นยนต์อัจฉริยะ (OPO RoboMow 3)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-align-left"></i> รายละเอียดสินค้า</label>
+          <textarea id="newProdDesc" rows="3" placeholder="อธิบายจุดเด่น การใช้งาน และความคุ้มค่าของสินค้า..." style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); outline: none; resize: vertical;"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+          <button type="button" class="btn btn-outline" onclick="closeAddProductModal()" style="flex: 1; justify-content: center;">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center; background: linear-gradient(135deg, #10b981, #059669); border: none;">
+            <i class="fa-solid fa-save"></i> บันทึกเพิ่มสินค้า
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-overlay" id="orderHistoryModal">
+    <div class="modal-container order-history-modal-container">
+      <button class="modal-close" onclick="closeOrderHistoryModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="form-header order-history-header">
+        <div>
+          <h3 style="display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-clock-rotate-left" style="color: var(--primary);"></i> ประวัติการสั่งซื้อของคุณ
+          </h3>
+          <p id="orderHistorySubtitle">รายการคำสั่งซื้อเครื่องตัดหญ้าและอุปกรณ์ OPO ที่ผ่านมา</p>
+        </div>
+        <button id="clearAllOrdersBtn" class="btn btn-outline order-clear-all-btn" onclick="clearOrderHistory()" title="ลบประวัติการสั่งซื้อทั้งหมด" style="display: none;">
+          <i class="fa-solid fa-trash-can" style="color: #ef4444;"></i> ลบประวัติทั้งหมด
+        </button>
+      </div>
+
+      <!-- Order History List -->
+      <div class="order-history-list" id="orderHistoryList">
+        <!-- Dynamically filled by js/main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Live Shipping Tracking Modal (ระบบติดตามสถานะพัสดุ ส่งถึงไหนแล้ว) ==================== -->
+  <div class="modal-overlay" id="orderTrackingModal">
+    <div class="modal-container tracking-modal-container">
+      <button class="modal-close" onclick="closeOrderTrackingModal()"><i class="fa-solid fa-xmark"></i></button>
+
+      <!-- Modal Header -->
+      <div class="tracking-modal-header">
+        <div class="tracking-header-icon-wrap">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <div>
+          <h3>ติดตามสถานะการจัดส่งพัสดุ (Live Tracking)</h3>
+          <p>ตรวจสอบแบบเรียลไทม์ว่าเครื่องตัดหญ้าและพัสดุของคุณเดินทางถึงไหนแล้ว</p>
+        </div>
+      </div>
+
+      <!-- Search Box Section -->
+      <div class="tracking-search-box">
+        <div class="tracking-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass tracking-search-icon"></i>
+          <input type="text" id="trackingSearchInput" placeholder="กรอกเลขคำสั่งซื้อ (เช่น OPO782190) หรือเบอร์โทรศัพท์..." onkeypress="if(event.key==='Enter') executeTrackOrder()">
+          <button type="button" class="tracking-clear-btn" id="trackingClearBtn" onclick="clearTrackingSearch()" style="display: none;">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary tracking-search-btn" onclick="executeTrackOrder()">
+          <i class="fa-solid fa-location-arrow"></i> เช็คสถานะ
+        </button>
+      </div>
+
+      <!-- Quick Chips / Sample Orders -->
+      <div class="tracking-quick-chips">
+        <span class="quick-chip-label"><i class="fa-solid fa-lightbulb" style="color: #eab308;"></i> ตัวอย่างคำสั่งซื้อ:</span>
+        <button type="button" class="quick-chip" onclick="quickTrackCode('OPO782190')">
+          <i class="fa-solid fa-motorcycle"></i> #OPO782190 (กำลังนำจ่าย)
+        </button>
+        <button type="button" class="quick-chip" onclick="quickTrackCode('OPO523910')">
+          <i class="fa-solid fa-circle-check" style="color: #10b981;"></i> #OPO523910 (จัดส่งสำเร็จ)
+        </button>
+        <span id="userRecentOrderChips" style="display: contents;"></span>
+      </div>
+
+      <!-- Result Container (Dynamically rendered by js) -->
+      <div id="trackingResultArea" class="tracking-result-area">
+        <!-- Default State / Welcome State -->
+        <div class="tracking-welcome-state">
+          <div class="tracking-radar-anim">
+            <i class="fa-solid fa-truck-moving"></i>
+          </div>
+          <h4>พร้อมตรวจสอบสถานะการจัดส่งทุกขั้นตอน</h4>
+          <p>ระบบติดตามพัสดุเชื่อมต่อกับ Flash Express, Kerry Express และทีมจัดส่ง OPO Direct<br>กรุณากรอกเลขคำสั่งซื้อหรือเบอร์โทรศัพท์ของคุณ หรือคลิกตัวอย่างด้านบนเพื่อดูตัวอย่างเส้นทางพัสดุสด</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Terms and Conditions Modal -->
+  <div class="modal-overlay" id="termsModal">
+    <div class="modal-container terms-modal-container">
+      <button class="modal-close" onclick="closeTermsModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="form-header" style="text-align: left; margin-bottom: 1.2rem;">
+        <h3 style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-file-shield" style="color: var(--primary);"></i> ข้อกำหนดและเงื่อนไขการใช้งาน
+        </h3>
+        <p>นโยบายการให้บริการและคุ้มครองข้อมูลส่วนบุคคล OPO Store</p>
+      </div>
+
+      <div class="terms-content-body">
+        <h4>1. บทนำและข้อตกลงทั่วไป</h4>
+        <p>ยินดีต้อนรับสู่ระบบสมาชิก OPO Electric Lawn Mower การสมัครสมาชิกถือว่าท่านได้อ่าน ทำความเข้าใจ และยินยอมผูกพันตามข้อกำหนดและเงื่อนไขที่ระบุไว้ในเอกสารฉบับนี้ทุกประการ</p>
+
+        <h4>2. ข้อมูลบัญชีและการรักษาความปลอดภัย</h4>
+        <p>ผู้สมัครต้องให้ข้อมูลที่ถูกต้อง ครบถ้วน และเป็นจริง โดยเฉพาะชื่อ-นามสกุล เบอร์โทรศัพท์ และที่อยู่จัดส่ง และมีหน้าที่เก็บรักษารหัสผ่านไว้เป็นความลับ ห้ามเปิดเผยแก่บุคคลภายนอก</p>
+
+        <h4>3. นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)</h4>
+        <p>ข้อมูลส่วนบุคคลของท่าน (ชื่อ, เบอร์โทร, อีเมล, ประวัติการสั่งซื้อ และที่อยู่) จะถูกนำมาใช้เพื่อวัตถุประสงค์ในการดำเนินการคำสั่งซื้อ การจัดส่งสินค้า การรับประกันสินค้าศูนย์ 2 ปี และการมอบสิทธิประโยชน์พิเศษสำหรับสมาชิกเท่านั้น ทาง OPO จะไม่มีการเปิดเผยหรือจำหน่ายข้อมูลของท่านให้แก่บุคคลภายนอกโดยไม่ได้รับอนุญาต</p>
+
+        <h4>4. เงื่อนไขการสั่งซื้อและการรับประกันสินค้า</h4>
+        <p>• สมาชิกจะได้รับสิทธิ์รับประกันสินค้าจากศูนย์บริการ OPO นาน 2 ปีเต็ม<br>
+        • สิทธิ์เปลี่ยนเครื่องใหม่ภายใน 7 วัน นับจากวันที่ได้รับสินค้า หากพบปัญหาจากการผลิต<br>
+        • สิทธิ์สะสมคะแนนส่วนลดและรับโปรโมชั่น Flash Deal พิเศษก่อนใคร</p>
+
+        <h4>5. การยกเลิกหรือระงับบัญชี</h4>
+        <p>OPO ขอสงวนสิทธิ์ในการระงับหรือยกเลิกบัญชีผู้ใช้หากพบการกระทำทุจริต การให้ข้อมูลเท็จ หรือการละเมิดสิทธิของบุคคลอื่น</p>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+        <button class="btn btn-primary" onclick="acceptTermsAndClose()" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-check"></i> ฉันเข้าใจและยอมรับข้อกำหนด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check" style="color: var(--primary-light); font-size: 1.3rem;"></i>
+    <span id="toastMessage">ข้อความแจ้งเตือน</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-badge"><i class="fa-solid fa-bolt"></i> OPO</span>
+          <span class="logo-text">MOWER<span class="logo-dot">.</span></span>
+        </div>
+        <p>
+          เครื่องตัดหญ้าไฟฟ้า OPO แข็งแรง ทนทาน ใช้งานง่าย ตัดได้เรียบเนียน ไม่มีสะดุด เหมาะสำหรับดูแลสวนและพื้นที่รอบบ้าน มุ่งมั่นสร้างสรรค์นวัตกรรมเครื่องมือทำสวนที่เป็นมิตรต่อสิ่งแวดล้อม
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-title">เมนูด่วน</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="navigateToPage('home')">หน้าแรก</a></li>
+          <li><a href="javascript:void(0)" onclick="openOrderTrackingModal()"><i class="fa-solid fa-truck-fast" style="color: var(--primary-light);"></i> ติดตามสถานะพัสดุ</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateToPage('features')">คุณสมบัติเด่น</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateToPage('products')">สินค้าของเรา</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateToPage('auth'); switchAuthPageTab('register');">สมัครสมาชิก</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">ประเภทสินค้า</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="navigateToPage('products'); filterProducts('push');">เครื่องตัดหญ้าแบบเข็น</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateToPage('products'); filterProducts('trimmer');">เครื่องตัดหญ้าสายสะพาย</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateToPage('products'); filterProducts('robot');">หุ่นยนต์ตัดหญ้าอัตโนมัติ</a></li>
+          <li><a href="javascript:void(0)" onclick="navigateToPage('recommended')">สินค้าแนะนำพิเศษ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">ศูนย์บริการลูกค้า</h4>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.8rem;">
+          <i class="fa-solid fa-phone" style="color: var(--primary); margin-right: 8px;"></i> 02-999-8888
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.8rem;">
+          <i class="fa-solid fa-envelope" style="color: var(--primary); margin-right: 8px;"></i> support@opo-mower.com
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+          <i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 8px;"></i> กรุงเทพมหานคร ประเทศไทย
+        </p>
+        <div class="footer-newsletter-mini">
+          <span style="font-size: 0.82rem; font-weight: 500; display: block; margin-bottom: 6px; color: var(--text-main);">รับโปรโมชั่นพิเศษทางอีเมล:</span>
+          <form onsubmit="handleNewsletterSubmit(event, 'footerNewsletterEmail')" style="display: flex; gap: 6px;">
+            <input type="email" id="footerNewsletterEmail" placeholder="อีเมลของคุณ..." required style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-color); font-size: 0.82rem; flex: 1; outline: none;">
+            <button type="submit" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.82rem; border-radius: 6px;">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 OPO Electric Lawn Mower. Mini Project Submission. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Custom External JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+
