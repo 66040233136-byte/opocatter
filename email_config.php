@@ -13,7 +13,7 @@ return [
     'username' => 'opophong123@gmail.com',
 
     // Gmail App Password
-    'password' => 'vqkqsvawdzcqsrdq',
+    'password' => 'vqkq svaw dzcq srdq',
 
     // ข้อมูลผู้ส่ง
     'from_email' => 'opophong123@gmail.com',
