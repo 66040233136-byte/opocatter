@@ -9,11 +9,11 @@ return [
     'host' => 'smtp.gmail.com',
     'port' => 587,
     'encryption' => 'tls',
-    'username' => '', // ใส่อีเมลของคุณ เช่น opomower.service@gmail.com
-    'password' => '', // ใส่ App Password 16 หลักจาก Google Account
-    'from_email' => 'support@opo-mower.com',
+    'username' => '66040233136@udru.ac.th', // ใส่อีเมลของคุณ เช่น opomower.service@gmail.com
+    'password' => 'vqkqsvawdzcqsrdq', // ใส่ App Password 16 หลักจาก Google Account
+    'from_email' => '66040233136@udru.ac.th',
     'from_name' => 'OPO Electric Lawn Mower',
     
     // อีเมลปลายทางแอดมินสำหรับรับข้อความจากฟอร์มติดต่อ
-    'admin_email' => 'admin@opo-mower.com'
+    'admin_email' => '66040233136@udru.ac.th'
 ];
