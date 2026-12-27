@@ -15,5 +15,5 @@ return [
     'from_name' => 'OPO Electric Lawn Mower',
     
     // อีเมลปลายทางแอดมินสำหรับรับข้อความจากฟอร์มติดต่อ
-    'admin_email' => '66040233136@udru.ac.th'
+    'admin_email' => 'phongsakron58@icloud.com'
 ];
