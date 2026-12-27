@@ -10,7 +10,7 @@ return [
     'encryption' => 'tls',
 
     // Email ผู้ส่ง
-    // 'username' => 'opophong123@gmail.com',
+    'username' => 'opophong123@gmail.com',
 
     // Gmail App Password
     'password' => 'vqkqsvawdzcqsrdq',
